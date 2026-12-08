@@ -37,7 +37,7 @@ npm run typecheck  # 仅类型检查
 | `mock` | `ok` / `already_claimed` / `daily_limit` / `holding_limit` / `cooldown` | 复现四种领取失败 |
 | `stage` | `new` / `contacting` / `contracting` / `won` / `lost` | 强制详情页线索阶段，用于演示 contracting 禁用态 |
 
-例：`/sales/pool?mock=cooldown`、`/sales/leads/ld-1004?stage=contracting`。
+例：`/sales/pool?mock=cooldown`。禁用态演示固定用 `/sales/leads/ld-1003`；阶段覆盖只在测试里注入，不开放 URL 参数。
 
 ## 功能
 
@@ -96,7 +96,7 @@ npm test
 | --- | --- | --- |
 | `tests/poolErrors.test.ts` | 8 | 四个错误码 → 中文提示一一映射、冷却期日期、缺日期兜底、未知码兜底、ApiError 解包 |
 | `tests/poolPage.test.tsx` | 10 | 信息条数值、新留资置顶、无手机号渲染、领取成功 Toast + 跳转、四种错误码（Toast + 提示条 + `data-error-code`）、冷却期日期、行业筛选 |
-| `tests/leadDetail.test.tsx` | 6 | contracting 菜单项禁用 + 原因、contacting 可用、原因必填、选「其他」必填说明、放弃成功回列表、`?stage=contracting` |
+| `tests/leadDetail.test.tsx` | 6 | contracting 菜单项禁用 + 原因、contacting 可用、原因必填、选「其他」必填说明、放弃成功回列表、测试注入强制阶段 |
 | `tests/mockPoolApi.test.ts` | 11 | mock 与后端同契约：置顶、字段白名单、领取成功、四种错误码、冷却期日期、四类筛选、contracting 拒绝放弃、原因必填、强制阶段 |
 | `tests/httpPoolApi.test.ts` | 4 | snake_case → 领域模型、联系方式剥离、pool-settings/stats 字段映射、`details.available_at` 归一化 |
 | `tests/poolSort.test.ts` | 3 | 新留资置顶、组内时间倒序、排序不修改入参且可复现 |
@@ -183,7 +183,7 @@ docs/            截图与实跑证据
 
 ## 数据与安全约定
 
-- 演示数据全部虚构，不包含任何真实客户名称或真实个人信息；手机号只用于验证「不渲染」的探针（`13800000000`），且永不进入列表模型。
+- 演示数据全部虚构，不含任何真实客户名称或个人信息；contact 字段用 `PLACEHOLDER_PHONE` 这类占位符验证「不渲染」，永不进入列表模型。
 - 列表 DTO 为白名单字段，联系方式在适配器层即被丢弃。
 - 密钥、令牌不写入仓库；真实接口地址通过环境变量注入，不进源码。
 

@@ -25,7 +25,7 @@ const RAW_WITH_CONTACT: RawLeadRecord = {
   owner_name: null,
   last_follow_up_at: null,
   note: "",
-  contact: { name: "示例联系人", phone: "13800000000", email: "demo@example.test", tel: "0571-88888888" } as RawLeadRecord["contact"]
+  contact: { name: "示例联系人", phone: "PLACEHOLDER_PHONE", email: "placeholder@example.invalid", tel: "PLACEHOLDER_TEL" } as RawLeadRecord["contact"]
 };
 
 describe("安全：联系方式剥离与 HTML 转义", () => {
@@ -37,9 +37,9 @@ describe("安全：联系方式剥离与 HTML 转义", () => {
     const detail = toLeadDetail(RAW_WITH_CONTACT);
     expect(Object.keys(detail)).not.toContain("contact");
     expect(JSON.stringify(detail)).not.toMatch(/\d{11}/);
-    expect(JSON.stringify(detail)).not.toContain("demo@example.test");
-    expect(JSON.stringify(detail)).not.toContain("0571");
-    expect(JSON.stringify(detail)).not.toContain("88888888");
+    expect(JSON.stringify(detail)).not.toContain("placeholder@example.invalid");
+    expect(JSON.stringify(detail)).not.toContain("PLACEHOLDER_PHONE");
+    expect(JSON.stringify(detail)).not.toContain("PLACEHOLDER_TEL");
     // 非 11 位格式同样不会出现：白名单里没有这些键，与号码形态无关
     expect(Object.keys(detail).sort()).toEqual([
       "city",

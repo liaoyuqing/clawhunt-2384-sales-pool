@@ -26,7 +26,7 @@ const RAW_RECORD: RawLeadRecord = {
   owner_name: null,
   last_follow_up_at: null,
   note: "由公海回收进入。",
-  contact: { name: "示例联系人", phone: "13800000000", email: "demo@example.test" }
+  contact: { name: "示例联系人", phone: "PLACEHOLDER_PHONE", email: "placeholder@example.invalid" }
 };
 
 afterEach(() => {
@@ -47,7 +47,7 @@ describe("真实后端适配器（mock 对接点）", () => {
       hasNewInquiry: true,
       reclaimCount: 0
     });
-    expect(JSON.stringify(page.items[0])).not.toContain("13800000000");
+    expect(JSON.stringify(page.items[0])).not.toContain("PLACEHOLDER_PHONE");
     expect(Object.keys(page.items[0])).not.toContain("contact");
     const requestedUrl = String((fetchMock.mock.calls[0] as unknown as [string])[0]);
     expect(requestedUrl).toContain("industry=%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0");

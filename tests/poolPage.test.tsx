@@ -59,12 +59,12 @@ describe("公海列表页 /sales/pool", () => {
     expect(screen.getByTestId(`new-inquiry-tag-${ids[0]}`)).toHaveTextContent("新留资");
   });
 
-  it("AC3：公海列表渲染结果不含任何手机号（含探针号码 13800000000）", async () => {
+  it("AC3：公海列表渲染结果不含任何联系方式（含占位号码）", async () => {
     const { container } = renderApp("/sales/pool");
     await screen.findByTestId("pool-row-ld-1001");
     const text = container.textContent ?? "";
     expect(text).not.toMatch(MOBILE_PATTERN);
-    expect(text).not.toContain("13800000000");
+    expect(text).not.toContain("PLACEHOLDER_PHONE");
     const headers = Array.from(container.querySelectorAll("thead th")).map((th) => th.textContent ?? "");
     expect(headers.join("|")).not.toMatch(/手机|电话|联系方式/);
     // 数据层同样没有联系方式键（不只是没渲染出来）

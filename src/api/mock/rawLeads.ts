@@ -4,10 +4,10 @@ import type { LeadStage } from "../../domain/types";
 /**
  * 公海线索 mock 源数据（全部虚构企业，不含任何真实企业或个人信息）。
  *
- * contact.phone 故意写成 13800000000 这类全零虚构号，只为在测试里证明
- * 「公海列表渲染结果不含手机号」——它不会出现在任何页面或列表 DTO 中。
+ * contact 仅用于证明「公海列表渲染结果不含联系方式」：这里用占位符而不是
+ * 任何看起来像真号码的字符串，占位符同样不会出现在页面或列表 DTO 中。
  */
-const CONTACT = { name: "示例联系人", phone: "13800000000", email: "demo@example.test" };
+const CONTACT = { name: "示例联系人", phone: "PLACEHOLDER_PHONE", email: "placeholder@example.invalid" };
 
 function record(
   id: string,

@@ -6,7 +6,7 @@ export interface RuntimeConfig {
   apiMode: "mock" | "http";
   /** `?mock=daily_limit` 等，用于复现领取失败。 */
   mockScenario: MockScenario;
-  /** `?stage=contracting` 强制详情页线索阶段，用于演示禁用态。 */
+  /** 仅测试注入：强制详情页线索阶段（演示禁用态），不来自 URL。 */
   forceStage: LeadStage | null;
   /** 界面角标：当前数据来源。 */
   sourceLabel: string;
@@ -14,18 +14,15 @@ export interface RuntimeConfig {
   mockLatencyMs: number;
 }
 
-const STAGES: LeadStage[] = ["new", "contacting", "contracting", "won", "lost"];
-
 export function readRuntimeConfig(search: string): RuntimeConfig {
   const params = new URLSearchParams(search);
   const apiMode = params.get("api") === "http" ? "http" : "mock";
   const mockScenario = parseMockScenario(params.get("mock"));
-  const stageParam = params.get("stage");
-  const forceStage = STAGES.includes(stageParam as LeadStage) ? (stageParam as LeadStage) : null;
+  // 阶段覆盖只存在于测试注入的 config，不开放 URL 参数，避免线上把线索锁进禁用态。
   return {
     apiMode,
     mockScenario,
-    forceStage,
+    forceStage: null,
     sourceLabel: apiMode === "http" ? "真实接口" : "Mock 数据",
     mockLatencyMs: 100
   };

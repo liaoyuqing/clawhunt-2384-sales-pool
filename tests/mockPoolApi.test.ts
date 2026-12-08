@@ -99,7 +99,7 @@ describe("mock 接口（与真实后端同契约）", () => {
     expect(after.items.some((item) => item.id === "ld-1004")).toBe(false);
   });
 
-  it("详情强制阶段（?stage=contracting）用于演示禁用态", async () => {
+  it("详情强制阶段（仅测试注入）用于演示禁用态", async () => {
     const client = createPoolApi({ mode: "mock", scenario: "ok", latencyMs: 0, forceStage: "contracting" });
     const detail = await client.getLeadDetail("ld-1004");
     expect(detail.stage).toBe("contracting");

@@ -74,7 +74,7 @@ describe("线索详情页：放弃到公海", () => {
     await waitFor(() => expect(screen.queryByTestId("pool-row-ld-1004")).not.toBeInTheDocument());
   });
 
-  it("强制阶段参数 ?stage=contracting 也可复现禁用态（截图用）", async () => {
+  it("mock 注入强制阶段可复现禁用态（截图用，非 URL 参数）", async () => {
     const user = userEvent.setup();
     renderApp("/sales/leads/ld-1004", makeConfig({ forceStage: "contracting" }));
     await screen.findByTestId("detail-enterprise");
