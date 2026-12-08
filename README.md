@@ -18,7 +18,7 @@ npm install        # 首次安装依赖
 npm run dev        # 开发模式（Vite 默认 5173 端口）
 npm run build      # 类型检查 + 生产构建，产物在 dist/
 npm run preview    # 预览构建产物（固定 4684 端口）
-npm test           # 42 个用例，6 个测试文件
+npm test           # 46 个用例，7 个测试文件
 npm run typecheck  # 仅类型检查
 ```
 
@@ -77,13 +77,20 @@ npm run typecheck  # 仅类型检查
 
 `src/api/adapters.ts` 里 `toPoolLead()` **逐字段白名单赋值**，后端返回的 `contact`（联系人 / 手机号 / 邮箱）不会进入列表模型；页面也没有联系方式列。即使接口把手机号塞进列表响应，渲染结果里也不会出现——组件测试对整个容器做 11 位手机号正则断言。
 
+### 5. HTML 转义与注入面
+
+- 所有业务字段（企业名、行业、来源、备注等）只通过 React 文本节点与属性渲染，框架默认转义；`title` 属性直接输出常量原文，不做 HTML 实体编码。
+- 全仓不使用 `dangerouslySetInnerHTML`，也无 `innerHTML` 赋值；`tests/safety.test.tsx` 扫描 `src/**/*.{ts,tsx}` 断言该 API 零出现。
+- 补充说明等用户输入只进入受控 `textarea` 与请求体，不回显成 HTML。
+- 回归用例：以 `<img src=x onerror=...>&gt;` 作为企业名渲染，断言单元格 `textContent` 与输入逐字相同、DOM 中没有 `img` 节点、`innerHTML` 中为 `&lt;img`，且不发生脚本执行；同时断言 `title` 属性不含 `&gt;` / `&lt;` 实体残留。
+
 ## 测试
 
 ```bash
 npm test
 ```
 
-6 个文件、42 个用例（`docs/evidence/vitest.txt` 为真实运行输出）：
+7 个文件、46 个用例（`docs/evidence/vitest.txt` 为真实运行输出）：
 
 | 文件 | 用例数 | 覆盖 |
 | --- | --- | --- |
@@ -93,6 +100,7 @@ npm test
 | `tests/mockPoolApi.test.ts` | 11 | mock 与后端同契约：置顶、字段白名单、领取成功、四种错误码、冷却期日期、四类筛选、contracting 拒绝放弃、原因必填、强制阶段 |
 | `tests/httpPoolApi.test.ts` | 4 | snake_case → 领域模型、联系方式剥离、pool-settings/stats 字段映射、`details.available_at` 归一化 |
 | `tests/poolSort.test.ts` | 3 | 新留资置顶、组内时间倒序、排序不修改入参且可复现 |
+| `tests/safety.test.tsx` | 4 | contact 白名单剥离（列表/详情均无 11 位号码）、富文本按文本渲染不被解析、title 属性无实体残留、`dangerouslySetInnerHTML` 零使用 |
 
 ## 截图（无头浏览器实拍）
 
@@ -135,7 +143,7 @@ npx playwright install chromium
 BROWSER_CHANNEL=chromium PREVIEW_URL=<预览服务地址> node scripts/screenshots.mjs
 ```
 
-全部探测失败时脚本会打印上述安装指引并以 exit 2 退出，不会静默产出占位图。注意：`npm test` 的 42 个用例是纯 jsdom，不需要任何浏览器；浏览器只影响截图与现场断言脚本。
+全部探测失败时脚本会打印上述安装指引并以 exit 2 退出，不会静默产出占位图。注意：`npm test` 的 46 个用例是纯 jsdom，不需要任何浏览器；浏览器只影响截图与现场断言脚本。
 
 ## mock 与真实接口对接点
 
