@@ -1,0 +1,143 @@
+
+ RUN  v3.2.7 E:/AI接单/Clawhunt-5/delivery/work/2384/repo
+
+ ✓ tests/poolSort.test.ts > 公海列表排序（AC2 的排序层） > 新留资线索全部置顶，非新留资在后 49ms
+ ✓ tests/poolSort.test.ts > 公海列表排序（AC2 的排序层） > 同组内按进入公海时间倒序，且不改动入参数组 2ms
+ ✓ tests/poolSort.test.ts > 公海列表排序（AC2 的排序层） > 没有新留资时保持时间倒序，排序稳定可复现 39ms
+ ✓ tests/poolErrors.test.ts > 领取错误码 → 中文提示（AC1 的映射层） > 四个错误码各自给出不同且有业务含义的中文提示 39ms
+ ✓ tests/poolErrors.test.ts > 领取错误码 → 中文提示（AC1 的映射层） > POOL_ALREADY_CLAIMED：提示线索已被领取，需刷新列表 1ms
+ ✓ tests/poolErrors.test.ts > 领取错误码 → 中文提示（AC1 的映射层） > POOL_DAILY_LIMIT：提示今日领取已达上限并带出上限条数 1ms
+ ✓ tests/poolErrors.test.ts > 领取错误码 → 中文提示（AC1 的映射层） > LEAD_HOLDING_LIMIT：提示当前持有已达上限 1ms
+ ✓ tests/poolErrors.test.ts > 领取错误码 → 中文提示（AC1 的映射层） > POOL_RECLAIM_COOLDOWN：提示里必须含可再次领取的具体日期 2ms
+ ✓ tests/poolErrors.test.ts > 领取错误码 → 中文提示（AC1 的映射层） > 冷却期缺少日期时给出不带日期的兜底提示，而不是编造日期 1ms
+ ✓ tests/poolErrors.test.ts > 领取错误码 → 中文提示（AC1 的映射层） > 未知错误码不暴露后端英文码，回落为通用中文提示 1ms
+ ✓ tests/poolErrors.test.ts > 领取错误码 → 中文提示（AC1 的映射层） > mapClaimFailure 能从 ApiError 里取出 code 与 details 1ms
+ ✓ tests/httpPoolApi.test.ts > 真实后端适配器（mock 对接点） > 列表接口把 snake_case 映射为领域模型，并剥离联系方式 47ms
+ ✓ tests/httpPoolApi.test.ts > 真实后端适配器（mock 对接点） > pool-settings / my stats 字段映射 9ms
+ ✓ tests/httpPoolApi.test.ts > 真实后端适配器（mock 对接点） > 错误响应转成 ApiError，并把 details.available_at 归一化为可读日期 3ms
+ ✓ tests/httpPoolApi.test.ts > 真实后端适配器（mock 对接点） > 非 JSON 错误体也只给出中文兜底提示 2ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 列表按新留资置顶返回，且不含任何联系方式字段 55ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 领取成功：返回 7 天跟进期限，领取后该线索从公海消失 10ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 场景 already_claimed 返回错误码 POOL_ALREADY_CLAIMED 6ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 场景 daily_limit 返回错误码 POOL_DAILY_LIMIT 1ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 场景 holding_limit 返回错误码 LEAD_HOLDING_LIMIT 2ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 场景 cooldown 返回错误码 POOL_RECLAIM_COOLDOWN 4ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 冷却期错误带 availableAt，提示里出现具体日期 2ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 筛选：行业 / 来源 / 进入公海时间区间 / 关键词 5ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 合同签订中（contracting）的线索拒绝放弃到公海 1ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 跟进中的线索可以放弃到公海，原因必填 1ms
+ ✓ tests/mockPoolApi.test.ts > mock 接口（与真实后端同契约） > 详情强制阶段（?stage=contracting）用于演示禁用态 4ms
+stderr | tests/leadDetail.test.tsx > 线索详情页：放弃到公海 > AC4：contracting 阶段「放弃到公海」菜单项禁用，并直接展示禁用原因
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | tests/poolPage.test.tsx > 公海列表页 /sales/pool > 顶部信息条：今日已领取 / 上限 与 当前持有 / 上限
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ tests/leadDetail.test.tsx > 线索详情页：放弃到公海 > AC4：contracting 阶段「放弃到公海」菜单项禁用，并直接展示禁用原因 667ms
+ ✓ tests/leadDetail.test.tsx > 线索详情页：放弃到公海 > 同一页面在 contacting 阶段菜单项可用，弹窗可打开 327ms
+ ✓ tests/poolPage.test.tsx > 公海列表页 /sales/pool > 顶部信息条：今日已领取 / 上限 与 当前持有 / 上限 1013ms
+ ✓ tests/leadDetail.test.tsx > 线索详情页：放弃到公海 > 原因必选：未选原因点确认给出表单校验提示，不调用接口 355ms
+ ✓ tests/poolPage.test.tsx > 公海列表页 /sales/pool > AC2：带「新留资」标签的线索排在列表最前 239ms
+ ✓ tests/poolPage.test.tsx > 公海列表页 /sales/pool > AC3：公海列表渲染结果不含任何手机号（含探针号码 13800000000） 283ms
+ ✓ tests/leadDetail.test.tsx > 线索详情页：放弃到公海 > 选择「其他」原因时必须填写补充说明 540ms
+stderr | tests/poolPage.test.tsx > 公海列表页 /sales/pool > 领取成功：Toast「已领取，7 天内需完成有效跟进」并跳转线索详情
+Warning: An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+
+ ✓ tests/poolPage.test.tsx > 公海列表页 /sales/pool > 领取成功：Toast「已领取，7 天内需完成有效跟进」并跳转线索详情 625ms
+stderr | tests/poolPage.test.tsx > 公海列表页 /sales/pool > AC1：领取失败 'POOL_ALREADY_CLAIMED' 显示对应中文提示（Toast + 内联）
+Warning: An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+
+ ✓ tests/poolPage.test.tsx > 公海列表页 /sales/pool > AC1：领取失败 'POOL_ALREADY_CLAIMED' 显示对应中文提示（Toast + 内联） 464ms
+stderr | tests/poolPage.test.tsx > 公海列表页 /sales/pool > AC1：领取失败 'POOL_DAILY_LIMIT' 显示对应中文提示（Toast + 内联）
+Warning: An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+
+stderr | tests/leadDetail.test.tsx > 线索详情页：放弃到公海 > 填写原因 + 补充说明后放弃成功：Toast 并返回公海列表
+Warning: An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+
+ ✓ tests/poolPage.test.tsx > 公海列表页 /sales/pool > AC1：领取失败 'POOL_DAILY_LIMIT' 显示对应中文提示（Toast + 内联） 525ms
+ ✓ tests/leadDetail.test.tsx > 线索详情页：放弃到公海 > 填写原因 + 补充说明后放弃成功：Toast 并返回公海列表 1333ms
+ ✓ tests/leadDetail.test.tsx > 线索详情页：放弃到公海 > 强制阶段参数 ?stage=contracting 也可复现禁用态（截图用） 136ms
+stderr | tests/poolPage.test.tsx > 公海列表页 /sales/pool > AC1：领取失败 'LEAD_HOLDING_LIMIT' 显示对应中文提示（Toast + 内联）
+Warning: An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+
+ ✓ tests/poolPage.test.tsx > 公海列表页 /sales/pool > AC1：领取失败 'LEAD_HOLDING_LIMIT' 显示对应中文提示（Toast + 内联） 489ms
+stderr | tests/poolPage.test.tsx > 公海列表页 /sales/pool > AC1：领取失败 'POOL_RECLAIM_COOLDOWN' 显示对应中文提示（Toast + 内联）
+Warning: An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+
+ ✓ tests/poolPage.test.tsx > 公海列表页 /sales/pool > AC1：领取失败 'POOL_RECLAIM_COOLDOWN' 显示对应中文提示（Toast + 内联） 421ms
+stderr | tests/poolPage.test.tsx > 公海列表页 /sales/pool > 冷却期提示包含可再次领取的具体日期（YYYY-MM-DD）
+Warning: An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+
+ ✓ tests/poolPage.test.tsx > 公海列表页 /sales/pool > 冷却期提示包含可再次领取的具体日期（YYYY-MM-DD） 544ms
+ ✓ tests/poolPage.test.tsx > 公海列表页 /sales/pool > 筛选：按行业过滤后列表只剩该行业线索 881ms
+
+ Test Files  6 passed (6)
+      Tests  42 passed (42)
+   Start at  10:06:44
+   Duration  64.05s (transform 21.03s, setup 257.79s, collect 7.05s, tests 9.17s, environment 11.24s, prepare 1.71s)
+

@@ -1,0 +1,21 @@
+﻿captured docs/screenshots/01-pool-list.png
+PASS AC2 新留资置顶 :: tagged=ld-1005,ld-1002,ld-1009,ld-1012 first=ld-1005,ld-1002,ld-1009,ld-1012
+PASS AC3 列表无手机号 :: 页面文本中不存在连续 11 位数字
+PASS AC3 无联系方式列
+captured docs/screenshots/07-new-inquiry-first.png
+captured docs/screenshots/02-claim-success.png
+PASS AC1 POOL_ALREADY_CLAIMED 提示 :: banner data-error-code=POOL_ALREADY_CLAIMED
+captured docs/screenshots/03-error-already-claimed.png
+PASS AC1 POOL_DAILY_LIMIT 提示 :: banner data-error-code=POOL_DAILY_LIMIT
+captured docs/screenshots/04-error-daily-limit.png
+PASS AC1 LEAD_HOLDING_LIMIT 提示 :: banner data-error-code=LEAD_HOLDING_LIMIT
+captured docs/screenshots/05-error-holding-limit.png
+PASS AC1 POOL_RECLAIM_COOLDOWN 提示 :: banner data-error-code=POOL_RECLAIM_COOLDOWN
+PASS AC1 冷却期含具体日期 :: 该线索处于回收冷却期，最早可于 2026-12-15 再次领取。
+captured docs/screenshots/06-error-cooldown.png
+PASS AC4 contracting 菜单项禁用 :: aria-disabled=true
+captured docs/screenshots/08-contracting-abandon-disabled.png
+captured docs/screenshots/09-abandon-dialog.png
+PASS 浏览器控制台无报错 :: 0 errors
+ALL CHECKS PASSED
+EXIT_CODE=0

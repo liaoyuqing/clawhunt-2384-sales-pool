@@ -1,0 +1,5 @@
+
+> clawhunt-2384-sales-pool@1.0.0 typecheck
+> tsc --noEmit
+
+EXIT_CODE=0
