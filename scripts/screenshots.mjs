@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,12 +8,20 @@ import { chromium } from "playwright-core";
  * 用无头浏览器实拍交付截图（不生成占位图）。
  * 用法：
  *   PREVIEW_URL=<已启动的预览地址> node scripts/screenshots.mjs
- * 可选环境变量：
- *   EDGE_PATH  Chromium 内核浏览器可执行文件路径（默认取本机 Edge）
+ *
+ * 前置条件（只需其一）：本机已安装 Microsoft Edge 或 Google Chrome；
+ * 或自行指定浏览器，见下列环境变量。脚本按顺序探测，任一可用即继续：
+ *   1. BROWSER_EXECUTABLE  浏览器可执行文件绝对路径（最高优先级）
+ *   2. EDGE_PATH           同 BROWSER_EXECUTABLE，兼容旧用法
+ *   3. BROWSER_CHANNEL     playwright 通道名，如 msedge / chrome / chromium
+ *   4. 常见安装路径         Program Files 下的 msedge.exe / chrome.exe
+ *
+ * 若机器上没有任何 Chromium 内核浏览器，可改为安装完整版 playwright 并下载浏览器：
+ *   npm i -D playwright && npx playwright install chromium
+ *   然后 BROWSER_CHANNEL=chromium node scripts/screenshots.mjs
+ * 截图脚本只用于复现证据，不影响 npm test（42 个用例纯 jsdom，无需浏览器）。
  */
 const PREVIEW_URL = process.env.PREVIEW_URL;
-const EDGE_PATH =
-  process.env.EDGE_PATH ?? "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const OUT_DIR = fileURLToPath(new URL("../docs/screenshots/", import.meta.url));
 
 if (!PREVIEW_URL) {
@@ -22,7 +31,48 @@ if (!PREVIEW_URL) {
 
 await mkdir(OUT_DIR, { recursive: true });
 
-const browser = await chromium.launch({ executablePath: EDGE_PATH, headless: true });
+const launchCandidates = [];
+if (process.env.BROWSER_EXECUTABLE) {
+  launchCandidates.push({ label: "BROWSER_EXECUTABLE", options: { executablePath: process.env.BROWSER_EXECUTABLE } });
+}
+if (process.env.EDGE_PATH) {
+  launchCandidates.push({ label: "EDGE_PATH", options: { executablePath: process.env.EDGE_PATH } });
+}
+for (const channel of (process.env.BROWSER_CHANNEL ? [process.env.BROWSER_CHANNEL] : ["msedge", "chrome", "chromium"])) {
+  launchCandidates.push({ label: `channel=${channel}`, options: { channel } });
+}
+for (const executablePath of [
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+  "/usr/bin/microsoft-edge",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium"
+]) {
+  if (existsSync(executablePath)) {
+    launchCandidates.push({ label: executablePath, options: { executablePath } });
+  }
+}
+
+let browser = null;
+let lastLaunchError = null;
+for (const candidate of launchCandidates) {
+  try {
+    browser = await chromium.launch({ headless: true, ...candidate.options });
+    console.log(`browser=${candidate.label}`);
+    break;
+  } catch (error) {
+    lastLaunchError = error;
+  }
+}
+if (!browser) {
+  console.error("无法启动 Chromium 内核浏览器，截图未生成。");
+  console.error("请安装 Microsoft Edge 或 Google Chrome；或执行：npm i -D playwright && npx playwright install chromium");
+  console.error("再以 BROWSER_CHANNEL=chromium node scripts/screenshots.mjs 重跑。单元测试 npm test 不需要浏览器。");
+  if (lastLaunchError) console.error(String(lastLaunchError));
+  process.exit(2);
+}
 const page = await browser.newPage({
   viewport: { width: 1440, height: 1000 },
   deviceScaleFactor: 2,

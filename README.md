@@ -118,7 +118,24 @@ npm run preview
 PREVIEW_URL=<预览服务地址> node scripts/screenshots.mjs
 ```
 
-脚本除了截图还会现场断言：新留资确实排在最前、页面文本里没有 11 位手机号、四种错误码与冷却期日期、contracting 菜单项 `aria-disabled="true"`、浏览器控制台零报错，任一不通过即以非 0 退出。默认使用本机 Edge 内核，可用 `EDGE_PATH` 指定其他 Chromium 内核浏览器。
+脚本除了截图还会现场断言：新留资确实排在最前、页面文本里没有 11 位手机号、四种错误码与冷却期日期、contracting 菜单项 `aria-disabled="true"`、浏览器控制台零报错，任一不通过即以非 0 退出。
+
+截图脚本的前置条件：需要本机存在一个 Chromium 内核浏览器（Edge 或 Chrome 均可），脚本按以下顺序自动探测，任一可用即继续：
+
+1. `BROWSER_EXECUTABLE`：浏览器可执行文件绝对路径（最高优先级）
+2. `EDGE_PATH`：同上，兼容旧用法
+3. `BROWSER_CHANNEL`：playwright 通道名，如 `msedge` / `chrome` / `chromium`
+4. 常见安装路径：`C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe` 等
+
+若机器上没有任何 Chromium 内核浏览器，可改用完整版 playwright 并下载浏览器（本项目运行时依赖仍是 `playwright-core`，此步骤仅用于复现截图）：
+
+```bash
+npm i -D playwright
+npx playwright install chromium
+BROWSER_CHANNEL=chromium PREVIEW_URL=<预览服务地址> node scripts/screenshots.mjs
+```
+
+全部探测失败时脚本会打印上述安装指引并以 exit 2 退出，不会静默产出占位图。注意：`npm test` 的 42 个用例是纯 jsdom，不需要任何浏览器；浏览器只影响截图与现场断言脚本。
 
 ## mock 与真实接口对接点
 
