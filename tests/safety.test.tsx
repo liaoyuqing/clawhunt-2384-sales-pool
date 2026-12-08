@@ -25,11 +25,11 @@ const RAW_WITH_CONTACT: RawLeadRecord = {
   owner_name: null,
   last_follow_up_at: null,
   note: "",
-  contact: { name: "示例联系人", phone: "13800000000", email: "demo@example.test" }
+  contact: { name: "示例联系人", phone: "13800000000", email: "demo@example.test", tel: "0571-88888888" } as RawLeadRecord["contact"]
 };
 
 describe("安全：联系方式剥离与 HTML 转义", () => {
-  it("适配层白名单剥离 contact：列表/详情序列化结果里都不出现 11 位号码", () => {
+  it("适配层白名单剥离 contact：列表/详情里不出现任何格式的号码", () => {
     const lead = toPoolLead(RAW_WITH_CONTACT);
     expect(Object.keys(lead)).not.toContain("contact");
     expect(Object.keys(lead)).not.toContain("phone");
@@ -38,6 +38,25 @@ describe("安全：联系方式剥离与 HTML 转义", () => {
     expect(Object.keys(detail)).not.toContain("contact");
     expect(JSON.stringify(detail)).not.toMatch(/\d{11}/);
     expect(JSON.stringify(detail)).not.toContain("demo@example.test");
+    expect(JSON.stringify(detail)).not.toContain("0571");
+    expect(JSON.stringify(detail)).not.toContain("88888888");
+    // 非 11 位格式同样不会出现：白名单里没有这些键，与号码形态无关
+    expect(Object.keys(detail).sort()).toEqual([
+      "city",
+      "enterpriseName",
+      "hasNewInquiry",
+      "id",
+      "industry",
+      "lastFollowUpAt",
+      "newInquiryAt",
+      "note",
+      "ownerName",
+      "poolEnterReason",
+      "poolEnteredAt",
+      "reclaimCount",
+      "sourceChannel",
+      "stage"
+    ]);
   });
 
   it("远端富文本按文本渲染：标签与实体不生效，不会被解析成 DOM", async () => {
