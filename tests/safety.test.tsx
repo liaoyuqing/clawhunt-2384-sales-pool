@@ -87,6 +87,15 @@ describe("安全：联系方式剥离与 HTML 转义", () => {
     const title = item.getAttribute("title") ?? "";
     expect(title).not.toContain("&gt;");
     expect(title).not.toContain("&lt;");
+    // 页面所有 title 属性都不含 HTML 标记或实体残留（属性上下文同样不拼接后端数据）
+    const titles = Array.from(document.querySelectorAll("[title]")).map((node) => node.getAttribute("title") ?? "");
+    expect(titles.length).toBeGreaterThan(0);
+    titles.forEach((value) => {
+      expect(value).not.toMatch(/[<>]/);
+      expect(value).not.toContain("&lt;");
+      expect(value).not.toContain("&gt;");
+      expect(value).not.toContain("onerror");
+    });
   });
 
   it("源码不使用 dangerouslySetInnerHTML 注入 HTML", async () => {
