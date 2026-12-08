@@ -45,7 +45,7 @@ npm run typecheck  # 仅类型检查
 
 列：企业名、行业、来源渠道、进入公海时间、进入原因（自动回收 / 主动放弃 / 未分配）、历史回收次数、操作。
 
-- 带「新留资」标签的线索整体置顶（`src/domain/poolSort.ts`），组内按进入公海时间倒序；标签在列表行内直接可见。
+- 带「新留资」标签的线索整体置顶（`src/domain/poolSort.ts`），组内按进入公海时间正序（等待最久优先）；标签在列表行内直接可见。
 - 筛选：行业、来源渠道、进入公海时间区间、关键词（企业名 / 行业 / 来源），查询与重置按钮。
 - 顶部信息条：今日已领取 X / 上限 Y、当前持有 X / 上限 Y，超出上限时进度条转红（`src/components/PoolInfoBar.tsx`）。
 
@@ -99,7 +99,7 @@ npm test
 | `tests/leadDetail.test.tsx` | 6 | contracting 菜单项禁用 + 原因、contacting 可用、原因必填、选「其他」必填说明、放弃成功回列表、测试注入强制阶段 |
 | `tests/mockPoolApi.test.ts` | 11 | mock 与后端同契约：置顶、字段白名单、领取成功、四种错误码、冷却期日期、四类筛选、contracting 拒绝放弃、原因必填、强制阶段 |
 | `tests/httpPoolApi.test.ts` | 4 | snake_case → 领域模型、联系方式剥离、pool-settings/stats 字段映射、`details.available_at` 归一化 |
-| `tests/poolSort.test.ts` | 3 | 新留资置顶、组内时间倒序、排序不修改入参且可复现 |
+| `tests/poolSort.test.ts` | 3 | 新留资置顶、组内时间正序、排序不修改入参且可复现 |
 | `tests/safety.test.tsx` | 4 | contact 白名单剥离（列表/详情均无 11 位号码）、富文本按文本渲染不被解析、title 属性无实体残留、`dangerouslySetInnerHTML` 零使用 |
 
 ## 截图（无头浏览器实拍）

@@ -26,22 +26,22 @@ describe("公海列表排序（AC2 的排序层）", () => {
       lead({ id: "c", poolEnteredAt: "2026-12-07T09:00:00+08:00" }),
       lead({ id: "d", hasNewInquiry: true, poolEnteredAt: "2026-12-05T09:00:00+08:00" })
     ]);
-    expect(sorted.map((item) => item.id)).toEqual(["d", "b", "a", "c"]);
+    expect(sorted.map((item) => item.id)).toEqual(["b", "d", "c", "a"]);
     expect(sorted[0].hasNewInquiry).toBe(true);
     expect(sorted[1].hasNewInquiry).toBe(true);
   });
 
-  it("同组内按进入公海时间倒序，且不改动入参数组", () => {
+  it("同组内按进入公海时间正序（等待最久优先），且不改动入参数组", () => {
     const input = [
       lead({ id: "old", poolEnteredAt: "2026-12-01T09:00:00+08:00" }),
       lead({ id: "new", poolEnteredAt: "2026-12-08T09:00:00+08:00" })
     ];
     const snapshot = input.map((item) => item.id);
-    expect(sortPoolLeads(input).map((item) => item.id)).toEqual(["new", "old"]);
+    expect(sortPoolLeads(input).map((item) => item.id)).toEqual(["old", "new"]);
     expect(input.map((item) => item.id)).toEqual(snapshot);
   });
 
-  it("没有新留资时保持时间倒序，排序稳定可复现", () => {
+  it("没有新留资时保持时间正序，排序稳定可复现", () => {
     const leads = [
       lead({ id: "1", enterpriseName: "甲", poolEnteredAt: "2026-12-03T09:00:00+08:00" }),
       lead({ id: "2", enterpriseName: "乙", poolEnteredAt: "2026-12-03T09:00:00+08:00" }),
@@ -50,6 +50,6 @@ describe("公海列表排序（AC2 的排序层）", () => {
     const first = sortPoolLeads(leads).map((item) => item.id);
     const second = sortPoolLeads(leads).map((item) => item.id);
     expect(first).toEqual(second);
-    expect(first[0]).toBe("3");
+    expect(first[0]).toBe("1");
   });
 });
